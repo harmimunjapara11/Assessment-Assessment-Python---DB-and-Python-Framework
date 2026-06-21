@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Profile Dashboard</h2>
+            <p class="text-muted"></p>
+        </div>
+
+        <div>
+            <a href="{% url 'create_profile' %}"
+               class="btn btn-primary">
+
+                + Add Profile
+
+            </a>
+
+            <a href="{% url 'export_profiles' %}"
+               class="btn btn-success">
+
+                Export CSV
+
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Search Box -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <input type="text"
+                   id="searchInput"
+                   class="form-control"
+                   placeholder="Search by Name, Email, Age...">
+
+        </div>
+
+    </div>
+
+    <!-- Profile Table -->
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">
+                All Profiles
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle"
+                       id="profileTable">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for profile in profiles %}
+
+                        <tr>
+
+                            <td>{{ profile.id }}</td>
+
+                            <td class="fw-semibold">
+                                {{ profile.name }}
+                            </td>
+
+                            <td>
+                                {{ profile.email }}
+                            </td>
+
+                            <td>
+                                {{ profile.age }}
+                            </td>
+
+                            <td>
+
+                                {% if profile.is_public %}
+
+                                    <span class="badge bg-success">
+                                        Public
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+                                        Private
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'edit_profile' profile.id %}"
+                                class="btn btn-primary btn-sm">
+
+                                Edit
+
+                            </a>
+
+                            <a href="{% url 'delete_profile' profile.id %}"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Delete this profile?')">
+
+                                Delete
+
+                             </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center text-muted">
+
+                                No Profiles Available
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Search Script -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    searchInput.addEventListener("keyup", function () {
+
+        let value =
+            this.value.toLowerCase();
+
+        let rows =
+            document.querySelectorAll(
+                "#profileTable tbody tr"
+            );
+
+        rows.forEach(function(row){
+
+            let text =
+                row.innerText.toLowerCase();
+
+            if(text.includes(value))
+            {
+                row.style.display = "";
+            }
+            else
+            {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
